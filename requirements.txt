@@ -1,0 +1,9 @@
+beautifulsoup4>=4.12
+lxml>=5.3
+openai>=1.55
+tiktoken>=0.8
+tenacity>=8.3
+# numpy==1.26.4
+pandas>=2.2
+pyarrow>=16.0
+requests>=2.31

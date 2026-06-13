@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 740" width="680" height="740" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .ts { font-size: 11px; fill: #5F5E5A; font-weight: 500; }
+      .th { font-size: 13px; fill: #2A2A28; font-weight: 600; }
+      .gray-fill { fill: #ECEAE3; stroke: #888780; }
+      .purple-fill { fill: #E7DBF0; stroke: #8B6FBE; }
+      .teal-fill { fill: #D2E8E2; stroke: #4D8A7E; }
+      .zone-border { fill: none; stroke: #888780; stroke-width: 0.6; stroke-dasharray: 4 3; }
+      .subzone-border { fill: none; stroke: #B4B2A9; stroke-width: 0.6; stroke-dasharray: 3 3; }
+      .arr { stroke: #3D3D3B; stroke-width: 1; fill: none; }
+      .arr-dim { stroke: #888780; stroke-width: 0.8; fill: none; }
+      .arr-thin-dashed { stroke: #5F5E5A; stroke-width: 0.6; fill: none; stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+
+  <rect width="680" height="740" fill="#FAFAF7"/>
+
+  <!-- ============ EXTERNAL APIs ============ -->
+  <text class="ts" x="340" y="16" text-anchor="middle">External APIs</text>
+
+  <rect x="80" y="24" width="160" height="44" rx="8" class="gray-fill" stroke-width="0.5"/>
+  <text class="th" x="160" y="46" text-anchor="middle" dominant-baseline="central">SEC EDGAR</text>
+
+  <rect x="440" y="24" width="160" height="44" rx="8" class="gray-fill" stroke-width="0.5"/>
+  <text class="th" x="520" y="46" text-anchor="middle" dominant-baseline="central">OpenAI API</text>
+
+  <line x1="160" y1="68" x2="148" y2="120" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- ============ HOST ZONE ============ -->
+  <rect x="40" y="88" width="600" height="120" rx="12" class="zone-border"/>
+  <text class="ts" x="52" y="106">Host machine (Windows + venv)</text>
+
+  <rect x="58" y="124" width="180" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="148" y="144" text-anchor="middle" dominant-baseline="central">00_fetch_filings.py</text>
+  <text class="ts" x="148" y="164" text-anchor="middle" dominant-baseline="central">fetches 10-Ks from SEC</text>
+
+  <rect x="270" y="124" width="140" height="58" rx="8" class="teal-fill" stroke-width="0.5"/>
+  <text class="th" x="340" y="144" text-anchor="middle" dominant-baseline="central">data/raw/</text>
+  <text class="ts" x="340" y="164" text-anchor="middle" dominant-baseline="central">*.html files</text>
+
+  <rect x="440" y="124" width="180" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="530" y="144" text-anchor="middle" dominant-baseline="central">04_baseline.py</text>
+  <text class="ts" x="530" y="164" text-anchor="middle" dominant-baseline="central">single-threaded benchmark</text>
+
+  <line x1="238" y1="153" x2="268" y2="153" class="arr" marker-end="url(#arrow)"/>
+  <line x1="410" y1="153" x2="438" y2="153" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- ============ DOCKER ZONE ============ -->
+  <rect x="40" y="222" width="600" height="488" rx="12" class="zone-border"/>
+  <text class="ts" x="52" y="240">Docker network — apache/spark:4.0.0 + Dockerfile</text>
+
+  <rect x="60" y="256" width="560" height="70" rx="8" class="subzone-border"/>
+  <text class="ts" x="72" y="272">Spark cluster — built from same Dockerfile</text>
+
+  <rect x="110" y="280" width="140" height="40" rx="6" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="180" y="300" text-anchor="middle" dominant-baseline="central">spark-master</text>
+
+  <rect x="270" y="280" width="140" height="40" rx="6" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="340" y="300" text-anchor="middle" dominant-baseline="central">spark-worker-1</text>
+
+  <rect x="430" y="280" width="140" height="40" rx="6" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="500" y="300" text-anchor="middle" dominant-baseline="central">spark-worker-2</text>
+
+  <!-- volume mount arrow from data/raw down to 01_ingest -->
+  <path d="M 340 182 V 350 H 220 V 360" class="arr-dim" marker-end="url(#arrow)"/>
+  <text class="ts" x="346" y="346">volume mount</text>
+
+  <!-- Pipeline row 1: 01_ingest -> 01_filings -->
+  <rect x="120" y="360" width="200" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="220" y="380" text-anchor="middle" dominant-baseline="central">01_ingest.py</text>
+  <text class="ts" x="220" y="400" text-anchor="middle" dominant-baseline="central">HTML → DataFrame</text>
+
+  <rect x="360" y="360" width="220" height="58" rx="8" class="teal-fill" stroke-width="0.5"/>
+  <text class="th" x="470" y="380" text-anchor="middle" dominant-baseline="central">01_filings/</text>
+  <text class="ts" x="470" y="400" text-anchor="middle" dominant-baseline="central">Parquet · by year</text>
+
+  <line x1="320" y1="389" x2="358" y2="389" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- transition row 1 → row 2 -->
+  <path d="M 470 418 V 433 H 220 V 448" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline row 2: 02_parse_chunk -> 02_chunks -->
+  <rect x="120" y="448" width="200" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="220" y="468" text-anchor="middle" dominant-baseline="central">02_parse_chunk.py</text>
+  <text class="ts" x="220" y="488" text-anchor="middle" dominant-baseline="central">pandas_udf chunking</text>
+
+  <rect x="360" y="448" width="220" height="58" rx="8" class="teal-fill" stroke-width="0.5"/>
+  <text class="th" x="470" y="468" text-anchor="middle" dominant-baseline="central">02_chunks/</text>
+  <text class="ts" x="470" y="488" text-anchor="middle" dominant-baseline="central">Parquet · by year/ticker</text>
+
+  <line x1="320" y1="477" x2="358" y2="477" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- transition row 2 → row 3 -->
+  <path d="M 470 506 V 521 H 220 V 536" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline row 3: 03_embed -> 03_embeddings -->
+  <rect x="120" y="536" width="200" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="220" y="556" text-anchor="middle" dominant-baseline="central">03_embed.py</text>
+  <text class="ts" x="220" y="576" text-anchor="middle" dominant-baseline="central">mapPartitions + OpenAI</text>
+
+  <rect x="360" y="536" width="220" height="58" rx="8" class="teal-fill" stroke-width="0.5"/>
+  <text class="th" x="470" y="556" text-anchor="middle" dominant-baseline="central">03_embeddings/</text>
+  <text class="ts" x="470" y="576" text-anchor="middle" dominant-baseline="central">Parquet · by year/ticker</text>
+
+  <line x1="320" y1="565" x2="358" y2="565" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- OpenAI API connection (dashed long-path from OpenAI down to 03_embed area) -->
+  <path d="M 520 68 V 200 H 540 V 565 H 582" class="arr-thin-dashed" marker-end="url(#arrow)"/>
+  <text class="ts" x="546" y="220">embeddings</text>
+
+  <!-- transition row 3 → row 4 -->
+  <path d="M 470 594 V 609 H 220 V 624" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline row 4: 05_query -->
+  <rect x="120" y="624" width="200" height="58" rx="8" class="purple-fill" stroke-width="0.5"/>
+  <text class="th" x="220" y="644" text-anchor="middle" dominant-baseline="central">05_query.py</text>
+  <text class="ts" x="220" y="664" text-anchor="middle" dominant-baseline="central">partition pruning demo</text>
+</svg>
